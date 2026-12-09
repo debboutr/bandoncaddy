@@ -29,4 +29,10 @@ services:
 
 volumes:
   bandoncaddy-media:
+    name: bandoncaddy-media
+    external: true
   bandoncaddy-static:
+    name: bandoncaddy-static
+    external: true
+  caddy_data:
+  caddy_config:
