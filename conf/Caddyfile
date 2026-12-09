@@ -1,0 +1,19 @@
+{
+	email debboutr@gmail.com
+}
+
+bandoncaddy.com {
+	encode gzip
+
+	handle_path /static/* {
+		root * /django-static
+		file_server
+	}
+
+	handle_path /media/* {
+		root * /django-media
+		file_server
+	}
+
+	reverse_proxy bandoncaddy:5000
+}
