@@ -1,5 +1,0 @@
-keno.bandoncaddy.org {
-    reverse_proxy frontend:5000
-}
-
-

@@ -14,7 +14,13 @@ SECRET_KEY = "django-insecure-rbd(wnd8=o=%=f+_g#)7r%q(!ver^ixjp$fh1bhez_iy0_3&$2
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["collect.bandoncaddy.org", "www.collect.bandoncaddy.org", "192.53.167.126", "localhost"]
+ALLOWED_HOSTS = [
+    "frontend",
+    "bandoncaddy.org",
+    "www.bandoncaddy.org",
+    "192.53.167.126",
+    "localhost",
+]
 
 
 # Application definition
@@ -114,8 +120,7 @@ STATICFILES_DIRS = [CORE_DIR / "static"]
 MEDIA_URL = "media/"
 MEDIA_ROOT = "/vol/media/"
 
-CSRF_TRUSTED_ORIGINS = ["https://collect.bandoncaddy.org",
-                        "https://www.collect.bandoncaddy.org"]
+CSRF_TRUSTED_ORIGINS = ["https://bandoncaddy.org", "https://www.bandoncaddy.org"]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
