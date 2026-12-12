@@ -9178,3 +9178,93 @@
     group: 132
     course: 5
     author: 1
+- model: collect.loop
+  pk: 1021
+  fields:
+    wage: 340
+    bags: 2.0
+    date: 2026-11-09
+    group: 133
+    course: 1
+    author: 1
+- model: collect.loop
+  pk: 1022
+  fields:
+    wage: 400
+    bags: 2.0
+    date: 2026-11-10
+    group: 133
+    course: 3
+    author: 1
+- model: collect.loop
+  pk: 1023
+  fields:
+    wage: 300
+    bags: 2.0
+    date: 2026-09-16
+    group: 134
+    course: 3
+    author: 1
+- model: collect.loop
+  pk: 1024
+  fields:
+    wage: 300
+    bags: 2.0
+    date: 2026-11-16
+    group: 134
+    course: 3
+    author: 1
+- model: collect.loop
+  pk: 1025
+  fields:
+    wage: 335
+    bags: 2.0
+    date: 2026-11-17
+    group: 134
+    course: 2
+    author: 1
+- model: collect.loop
+  pk: 1026
+  fields:
+    wage: 330
+    bags: 2.0
+    date: 2026-11-17
+    group: 134
+    course: 1
+    author: 1
+- model: collect.loop
+  pk: 1027
+  fields:
+    wage: 400
+    bags: 2.0
+    date: 2026-11-18
+    group: 134
+    course: 5
+    author: 1
+- model: collect.loop
+  pk: 1028
+  fields:
+    wage: 250
+    bags: 1.0
+    date: 2026-11-22
+    group: 135
+    course: 5
+    author: 1
+- model: collect.loop
+  pk: 1029
+  fields:
+    wage: 450
+    bags: 2.0
+    date: 2026-11-25
+    group: 136
+    course: 3
+    author: 1
+- model: collect.loop
+  pk: 1030
+  fields:
+    wage: 300
+    bags: 1.0
+    date: 2026-11-26
+    group: 136
+    course: 2
+    author: 1

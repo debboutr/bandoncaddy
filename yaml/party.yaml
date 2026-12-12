@@ -658,3 +658,23 @@
   fields:
     name: DUVALL-GREGORY
     author: 1
+- model: collect.party
+  pk: 133
+  fields:
+    name: STAWSKI-MATT
+    author: 1
+- model: collect.party
+  pk: 134
+  fields:
+    name: KARAZEWSKI-BRIAN
+    author: 1
+- model: collect.party
+  pk: 135
+  fields:
+    name: WORSCHEK-SHELLY
+    author: 1
+- model: collect.party
+  pk: 136
+  fields:
+    name: ALLIE-PAM
+    author: 1

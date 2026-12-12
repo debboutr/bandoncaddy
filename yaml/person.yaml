@@ -1539,3 +1539,43 @@
     lon: ''
     group: 132
     image: ''
+- model: collect.person
+  pk: 155
+  fields:
+    first_name: matt
+    last_name: stawski
+    notes: ''
+    lat: ''
+    lon: ''
+    group: 133
+    image: ''
+- model: collect.person
+  pk: 156
+  fields:
+    first_name: brian
+    last_name: karazewski
+    notes: ''
+    lat: ''
+    lon: ''
+    group: 134
+    image: ''
+- model: collect.person
+  pk: 157
+  fields:
+    first_name: shelly
+    last_name: worschek
+    notes: ''
+    lat: ''
+    lon: ''
+    group: 135
+    image: ''
+- model: collect.person
+  pk: 158
+  fields:
+    first_name: pam
+    last_name: allie
+    notes: ''
+    lat: ''
+    lon: ''
+    group: 136
+    image: ''
