@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "collect.apps.CollectConfig",
+    "geo.apps.GeoConfig",
     "members.apps.MembersConfig",
 ]
 
