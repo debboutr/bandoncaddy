@@ -15,7 +15,10 @@ def home(request):
     return render(request, "collect/home.html", {"loops": loops})
 
 
-def detail(request): ...
+@login_required
+def detail(request):
+    loops = Loop.objects.filter(author=request.user)
+    return render(request, "collect/list_loop.html", {"loops": loops})
 
 
 @login_required

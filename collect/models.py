@@ -41,13 +41,13 @@ class Person(models.Model):
 
 
 class Loop(models.Model):
-    MY_FLOAT_CHOICES = [
+    BAGS_CHOICES = [
         (1.0, "One"),
         (1.5, "One and a Half"),
         (2.0, "Two"),
     ]
     wage = models.IntegerField(help_text="$$$")
-    bags = models.FloatField(choices=MY_FLOAT_CHOICES, default=2.0)
+    bags = models.FloatField(choices=BAGS_CHOICES, default=2.0)
     date = models.DateField()
     group = models.ForeignKey(Party, on_delete=models.CASCADE)
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
