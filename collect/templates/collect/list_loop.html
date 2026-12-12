@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Collect Page{% endblock %}
+
+{% block content %}
+  <h1>look at what you've done!!!</h1>
+  {% for loop in loops %}
+  <a href="{% url 'edit_loop' pk=loop.id %}"> {{ loop.date }} </a>
+  {% endfor %}
+{% endblock %}
+
