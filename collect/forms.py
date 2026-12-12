@@ -41,7 +41,7 @@ class PersonForm(forms.ModelForm):
         self.fields["group"].queryset = Party.objects.filter(
             pk__in=Party.objects.filter(author=user)[:5].values_list("pk")
         )
-        self.fields["group"].initial = Party.objects.filter(author=user).first()
+        self.fields["group"].initial = None
         for field in self.fields.values():
             if field.help_text:
                 field.widget.attrs["placeholder"] = field.help_text
