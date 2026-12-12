@@ -3,37 +3,55 @@
 </dialog>
 
 {% block scripts %}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-	integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-	crossorigin="">
-</script>
-<script>
+
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" -->
+<!--   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous"> -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" -->
+<!--   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script> -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet-global.js" -->
+<!-- 	integrity="sha256-dptkqQa8wLcbuIJF0NSi6hf3kp8/WMbPnEzgQAyzZqI=" crossorigin="anonymous"></script> -->
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+	<script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+	</script>
+
+
+<!-- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" -->
+<!--         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" -->
+<!--         crossorigin=""> -->
+<!-- </script> -->
+<script type="module">
   const mapModal = document.querySelector("#mapModal");
 
+  import {LeafletMap, TileLayer, DomEvent, DomUtil, Control, LayerGroup, CircleMarker} from 'leaflet';
+
   let opened = false;
-  function openMap () {
+
+  window.openMap = function () {
     mapModal.showModal();
     if (opened === false) {
-      var map = L.map('map').setView([39.8333, -98.5833], 3);
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-	maxZoom: 19,
-	attribution: ''
+      const map = new LeafletMap('map').setView([39.8333, -98.5833], 4);
+      new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
 
-      markerLayer = L.layerGroup().addTo(map);
+      const markerLayer = new LayerGroup().addTo(map);
 
       function onMapClick(e) {
-	markerLayer.clearLayers();
-	L.circleMarker(e.latlng, {
-	  color: '#f07300',
-	  fillOpacity: 0.3,
-	  opacity: 0.8,
-	  radius: 20,
-	}).addTo(markerLayer);
-	document.getElementById("id_lat").value = e.latlng.lat;
-	document.getElementById("id_lon").value = e.latlng.lng;
-	//document.getElementById("location").classList.add("border-solid", "border-2", "border-blue-600");
+        markerLayer.clearLayers();
+        new CircleMarker(e.latlng, {
+          color: '#f07300',
+          fillOpacity: 0.3,
+          opacity: 0.8,
+          radius: 20,
+        }).addTo(markerLayer);
+        document.getElementById("id_lat").value = e.latlng.lat;
+        document.getElementById("id_lon").value = e.latlng.lng;
+        console.log(e.latlng)
+        //document.getElementById("location").classList.add("border-solid", "border-2", "border-blue-600");
       }
 
       map.on('click', onMapClick);
@@ -46,21 +64,16 @@
 
       buttonElement.innerHTML = "X";
       buttonElement.className = 'leaflet-floating-button';
+      const buttonControl = new Control ();
+      buttonControl.onAdd = function () {
+          var container = DomUtil.create('div');
+          container.appendChild(buttonElement);
+          return container;
+      };
 
-      var buttonControl = L.Control.extend({
-	options: {
-	  position: 'topright'
-	},
+      DomEvent.disableClickPropagation(buttonElement);
+      buttonControl.addTo(map);
 
-	onAdd: function () {
-	  var container = L.DomUtil.create('div');
-	  container.appendChild(buttonElement);
-	  return container;
-	}
-      });
-
-      // Add the control to the mapObject
-      map.addControl(new buttonControl());
       buttonElement.onclick = () => mapModal.close();
       opened = true;
     };
