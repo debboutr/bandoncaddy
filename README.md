@@ -1,7 +1,5 @@
 - [x] list only groups in select form from logged-in user
-- [ ] update user to include email
-- [ ] format base.html
+- [X] format base.html
 - [x] add button to create a group/player
-- [ ] add list of recent work at /collect
-- [ ] add measure app
-- [ ] add football app
+- [X] add list of recent work at /collect
+- [X] add measure app
