@@ -1,3 +1,14 @@
+// Runs after the full page (including images) has loaded
+window.addEventListener("load", () => {
+  const s = document.getElementById("holes");
+  for (let i = 1; i < 19; i++) {
+    let o = document.createElement("option");
+    o.value = i;
+    o.textContent = i;
+    s.appendChild(o);
+  }
+});
+
 function $(selector) {
   return document.getElementById(selector);
 }
@@ -35,24 +46,24 @@ function generateToast({
 })();
 
 function handleLocationClick() {
-  generateToast({
-    message: "👊 you got this, kid! 👊",
-  });
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(measure, error, options);
   } else {
     console.log("Geolocation not supported");
   }
+  generateToast({
+    message: "👊 you got this, kid! 👊",
+  });
 }
 function measure(position) {
   // const url = "{{base_url}}"
   const url = "https://rest.bandoncaddy.org";
-  // console.log(position.coords);
+  console.log(position.coords);
   const { latitude, longitude, accuracy } = position.coords;
   const latlon = $("latlon");
   latlon.textContent = `${latitude},${longitude}`;
 
-  const track = "pacific";
+  const track = "trails";
   const green = 0;
 
   const stats = ["course", "hole", "front", "center", "back"];

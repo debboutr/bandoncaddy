@@ -13,36 +13,30 @@
     <link rel="stylesheet" href="{{ static_prefix }}css/geo.css?{{ time_for_uniqueness }}" >
   </head>
   <body>
-    <div class="container">
+    <header>
+      <span id="course"></span>
+      <span id="hole"></span>
       <span id="latlon"></span>
-      Course: <span id="course"></span>
-      Hole: <span id="hole"></span>
-      Front: <span id="front"></span>
-      Middle: <span id="center"></span>
-      Back: <span id="back"></span>
-      <button onclick="handleLocationClick()" class="btn">Measure</button>
-    </div>
+    </header>
+    <main>
+      <section>
+      <span id="front">Front</span>
+      </section>
+      <section>
+      <span id="center">Middle</span>
+      </section>
+      <section>
+      <span id="back">Back</span>
+      </section>
+    </main>
     <footer>
-      <select name="holes" id="holes">
-        <option value=1>1</option>
-        <option value=2>2</option>
-        <option value=3>3</option>
-        <option value=4>4</option>
-        <option value=5>5</option>
-        <option value=6>6</option>
-        <option value=7>7</option>
-        <option value=8>8</option>
-        <option value=9>9</option>
-        <option value=10>10</option>
-        <option value=11>11</option>
-        <option value=12>12</option>
-        <option value=13>13</option>
-        <option value=14>14</option>
-        <option value=15>15</option>
-        <option value=16>16</option>
-        <option value=17>17</option>
-        <option value=18>18</option>
-      </select>
+      <div>
+        <img src="{{ static_prefix }}img/shortys-logo.webp">
+      </div>
+      <div>
+        <select name="holes" id="holes"> </select>
+        <button onclick="handleLocationClick()" class="btn">🧭</button>
+      </div>
     </footer>
   </body>
   <script src="{{ static_prefix}}js/geo.js"></script>
