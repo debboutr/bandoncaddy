@@ -1,5 +1,8 @@
 from django.shortcuts import render
 
+from collect.models import Course
+
 
 def home(request):
-    return render(request, "geo/home.html")
+    courses = Course.objects.all()
+    return render(request, "geo/home.html", {"courses": courses})

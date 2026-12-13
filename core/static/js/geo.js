@@ -83,3 +83,17 @@ function measure(position) {
 function error() {
   alert("Unable to retrieve your location");
 }
+
+function courseMenuToggle() {
+  let menu = document.getElementById("course-container");
+  let v = menu.style.visibility;
+  menu.style.visibility = v == "visible" ? "hidden" : "visible";
+}
+
+function fixUpImage(el) {
+  let btnImg = document.getElementById("shorty");
+  btnImg.src = el.children[0].src;
+  console.log(el.children[0].src);
+  console.log(btnImg);
+  courseMenuToggle();
+}
