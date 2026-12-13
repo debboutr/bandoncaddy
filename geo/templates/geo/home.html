@@ -11,46 +11,39 @@
 
     {% get_static_prefix as static_prefix %}
     <link rel="stylesheet" href="{{ static_prefix }}css/geo.css?{{ time_for_uniqueness }}" >
-
-    <style>
-    .toast-container {
-      position: fixed;
-      top: 1rem;
-      right: 1.5rem;
-      display: grid;
-      justify-items: end;
-      gap: 1.5rem;
-    }
-    .toast {
-      font-size: 1.5rem;
-      font-weight: bold;
-      line-height: 1.5rem;
-      padding: .5em 1em;
-      background-color: lightblue;
-      animation: toastIt 3000ms cubic-bezier(0.785, 0.135, 0.15, 0.86) forwards;
-    }
-    @keyframes toastIt {
-      0%, 100% {
-	transform: translateY(-150%);
-	opacity: 0;
-      }
-      10%, 90% {
-	transform: translateY(0);
-	opacity: 1;
-      }
-    }
-    </style>
   </head>
   <body>
     <div class="container">
-      <h1><span id="latlon"></span></h1>
-      <h1>Course: <span id="course"></span></h1>
-      <h1>Hole: <span id="hole"></span></h1>
-      <h1>Front: <span id="front"></span></h1>
-      <h1>Middle: <span id="center"></span></h1>
-      <h1>Back: <span id="back"></span></h1>
+      <span id="latlon"></span>
+      Course: <span id="course"></span>
+      Hole: <span id="hole"></span>
+      Front: <span id="front"></span>
+      Middle: <span id="center"></span>
+      Back: <span id="back"></span>
       <button onclick="handleLocationClick()" class="btn">Measure</button>
     </div>
+    <footer>
+      <select name="holes" id="holes">
+        <option value=1>1</option>
+        <option value=2>2</option>
+        <option value=3>3</option>
+        <option value=4>4</option>
+        <option value=5>5</option>
+        <option value=6>6</option>
+        <option value=7>7</option>
+        <option value=8>8</option>
+        <option value=9>9</option>
+        <option value=10>10</option>
+        <option value=11>11</option>
+        <option value=12>12</option>
+        <option value=13>13</option>
+        <option value=14>14</option>
+        <option value=15>15</option>
+        <option value=16>16</option>
+        <option value=17>17</option>
+        <option value=18>18</option>
+      </select>
+    </footer>
   </body>
   <script src="{{ static_prefix}}js/geo.js"></script>
   </script>

@@ -1,9 +1,6 @@
-const latlon = document.getElementById("latlon");
-const course = document.getElementById("course");
-const hole = document.getElementById("hole");
-const front = document.getElementById("front");
-const center = document.getElementById("center");
-const back = document.getElementById("back");
+function $(selector) {
+  return document.getElementById(selector);
+}
 const options = {
   enableHighAccuracy: true,
   timeout: 5000,
@@ -47,31 +44,27 @@ function handleLocationClick() {
     console.log("Geolocation not supported");
   }
 }
-
 function measure(position) {
   // const url = "{{base_url}}"
   const url = "https://rest.bandoncaddy.org";
-  console.log(url);
-  const latitude = position.coords.latitude;
-  const longitude = position.coords.longitude;
-  const accuracy = position.coords.accuracy;
-  // const show = true;
-  console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+  // console.log(position.coords);
+  const { latitude, longitude, accuracy } = position.coords;
+  const latlon = $("latlon");
   latlon.textContent = `${latitude},${longitude}`;
-  // fetch(`http://127.0.0.1:8047/green/13??lat=${latitude}&lon=${longitude}`)
-  let green = 17;
-  let track = "trails";
+
+  const track = "pacific";
+  const green = 0;
+
+  const stats = ["course", "hole", "front", "center", "back"];
   fetch(
-    //`http://bandonapi.debbout.info/green/13?lat=${latitude}&lon=${longitude}`,
     `${url}/measure?track=${track}&green=${green}&lat=${latitude}&lon=${longitude}`,
   )
     .then((response) => response.json())
     .then((data) => {
-      course.textContent = data.course;
-      hole.textContent = data.hole;
-      front.textContent = data.front;
-      center.textContent = data.center;
-      back.textContent = data.back;
+      for (const stat of stats) {
+        let e = $(stat);
+        e.textContent = data[stat];
+      }
     })
     .catch((error) => console.log(error));
 }
