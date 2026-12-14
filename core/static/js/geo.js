@@ -58,15 +58,14 @@ function handleLocationClick() {
 }
 function measure(position) {
   // const url = "{{base_url}}"
-  const url = "https://rest.bandoncaddy.org";
+  // const url = "https://rest.bandoncaddy.org";
+  const url = "http://localhost:8047";
   console.log(position.coords);
   const { latitude, longitude, accuracy } = position.coords;
   const latlon = $("latlon");
   latlon.textContent = `${latitude},${longitude}`;
-
   const track = "trails";
   const green = 12;
-
   const stats = ["course", "hole", "front", "center", "back"];
   fetch(
     `${url}/measure?track=${track}&green=${green}&lat=${latitude}&lon=${longitude}`,
@@ -91,15 +90,13 @@ function error() {
 }
 
 function courseMenuToggle() {
-  let menu = document.getElementById("course-container");
+  let menu = $("course-container");
   let v = menu.style.visibility;
   menu.style.visibility = v == "visible" ? "hidden" : "visible";
 }
 
 function fixUpImage(el) {
-  let btnImg = document.getElementById("shorty");
+  let btnImg = $("shorty");
   btnImg.src = el.children[0].src;
-  console.log(el.children[0].src);
-  console.log(btnImg);
   courseMenuToggle();
 }
