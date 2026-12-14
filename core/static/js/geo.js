@@ -58,8 +58,8 @@ function handleLocationClick() {
 }
 function measure(position) {
   // const url = "{{base_url}}"
-  // const url = "https://rest.bandoncaddy.org";
-  const url = "http://localhost:8047";
+  const url = "https://rest.bandoncaddy.org";
+  // const url = "http://localhost:8047";
   console.log(position.coords);
   const { latitude, longitude, accuracy } = position.coords;
   const latlon = $("latlon");
