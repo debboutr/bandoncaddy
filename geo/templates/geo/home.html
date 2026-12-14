@@ -34,16 +34,14 @@
         <button onclick="handleLocationClick()" class="btn">🧭</button>
         <div id="course-container">
           {% for course in courses %}
-            <button onclick="fixUpImage(this)" class="btn">
+              <button id="{{course.name}}" onclick="fixUpImage(this)" class="btn">
               <img class="course-img" src="{{ course.image.url }}">
             </button>
           {% endfor %}
         </div>
       </div>
       <div class="flex">
-        <div>
-          <select class="svgSelect" name="holes" id="holes"> </select>
-        </div>
+        <select class="svgSelect" name="holes" id="holes"> </select>
         <button onclick="courseMenuToggle()" class="course-button">
           <img id="shorty" src="{{ static_prefix }}img/shortys-logo.webp">
         </button>

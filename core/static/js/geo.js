@@ -1,17 +1,18 @@
+function $(selector) {
+  return document.getElementById(selector);
+}
+
 // Runs after the full page (including images) has loaded
 window.addEventListener("load", () => {
   const s = document.getElementById("holes");
   for (let i = 1; i < 19; i++) {
     let o = document.createElement("option");
     o.value = i;
-    o.textContent = i;
+    o.textContent = `#${i}`;
     s.appendChild(o);
   }
 });
 
-function $(selector) {
-  return document.getElementById(selector);
-}
 const options = {
   enableHighAccuracy: true,
   timeout: 5000,
@@ -64,7 +65,7 @@ function measure(position) {
   latlon.textContent = `${latitude},${longitude}`;
 
   const track = "trails";
-  const green = 0;
+  const green = 12;
 
   const stats = ["course", "hole", "front", "center", "back"];
   fetch(
@@ -76,6 +77,11 @@ function measure(position) {
         let e = $(stat);
         e.textContent = data[stat];
       }
+      let holes = $("holes");
+      holes.value = data.hole;
+      let course = $(data.course);
+      fixUpImage(course);
+      courseMenuToggle();
     })
     .catch((error) => console.log(error));
 }

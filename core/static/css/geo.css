@@ -13,6 +13,10 @@ footer {
   background-color: #000;
 }
 
+header {
+  color: white;
+}
+
 footer {
   height: 6rem;
   display: flex;
@@ -41,23 +45,27 @@ section {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>");
-  font-size: 0;
-  width: 4rem;
+  font-size: 3rem;
+  color: white;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  width: 5rem;
   height: 4rem;
-  border: none;
+  border: 0px solid tomato;
+  border-radius: 0.5rem;
   outline: none;
   margin-right: 4rem;
+}
+
+option {
+  color: tomato;
+  font-size: 1rem;
 }
 
 .flex {
   display: flex;
   align-items: center;
   padding: 1rem;
-}
-
-option {
-  font-size: 1rem;
 }
 
 .course-button {
