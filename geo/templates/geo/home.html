@@ -30,21 +30,26 @@
       </section>
     </main>
     <footer>
-      <div class="flex">
-        <button onclick="handleLocationClick()" class="btn">🧭</button>
-        <div id="course-container">
-          {% for course in courses %}
-              <button id="{{course.name}}" onclick="fixUpImage(this)" class="btn">
-              <img class="course-img" src="{{ course.image.url }}">
-            </button>
-          {% endfor %}
-        </div>
+      <div class="flex stats">
+        <span id="par">X</span>
+        <span class="units">Par</span>
+      </div>
+      <div class="flex stats">
+        <span id="sq_ft">????</span>
+        <span class="units">SQ_FT</span>
       </div>
       <div class="flex">
         <select class="svgSelect" name="holes" id="holes"> </select>
         <button onclick="courseMenuToggle()" class="course-button">
           <img id="shorty" src="{{ static_prefix }}img/shortys-logo.webp">
         </button>
+        <div id="course-container">
+          {% for course in courses %}
+          <button id="{{course.name}}" data-course={{course.name}} onclick="clickNav(this)" class="btn">
+              <img class="course-img" src="{{ course.image.url }}">
+            </button>
+          {% endfor %}
+        </div>
       </div>
     </footer>
   </body>
