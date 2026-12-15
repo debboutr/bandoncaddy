@@ -14,22 +14,6 @@
   </head>
   <body>
     <header>
-      <span id="course"></span>
-      <span id="hole"></span>
-      <span id="latlon"></span>
-    </header>
-    <main>
-      <section>
-        <span id="front">Front</span>
-      </section>
-      <section>
-        <span id="center">Middle</span>
-      </section>
-      <section>
-        <span id="back">Back</span>
-      </section>
-    </main>
-    <footer>
       <div class="flex stats">
         <span id="par">X</span>
         <span class="units">Par</span>
@@ -38,7 +22,19 @@
         <span id="sq_ft">????</span>
         <span class="units">SQ_FT</span>
       </div>
-      <div class="flex">
+    </header>
+    <main>
+      <section>
+        <span id="back">Front</span>
+      </section>
+      <section>
+        <span id="center">Middle</span>
+      </section>
+      <section>
+        <span id="front">Back</span>
+      </section>
+    </main>
+    <footer>
         <select class="svgSelect" name="holes" id="holes"> </select>
         <button onclick="courseMenuToggle()" class="course-button">
           <img id="shorty" src="{{ static_prefix }}img/shortys-logo.webp">
@@ -50,7 +46,6 @@
             </button>
           {% endfor %}
         </div>
-      </div>
     </footer>
   </body>
   <script src="{{ static_prefix}}js/geo.js"></script>
