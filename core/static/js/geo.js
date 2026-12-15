@@ -3,7 +3,9 @@ function getPosition(options = {}) {
     navigator.geolocation.getCurrentPosition(resolve, reject, options);
   });
 }
-const url = "http://localhost:8047";
+
+const url = "https://rest.bandoncaddy.org";
+// const url = "http://localhost:8047";
 
 function $(selector) {
   return document.getElementById(selector);
@@ -89,7 +91,6 @@ function new_measure(position, track, green) {
 
 function measure(position, course, hole) {
   // const url = "{{base_url}}"
-  // const url = "https://rest.bandoncaddy.org";
   console.log(position.coords);
   const { latitude, longitude, accuracy } = position.coords;
   const latlon = $("latlon");
