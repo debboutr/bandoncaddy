@@ -1,6 +1,14 @@
 const url = "https://rest.bandoncaddy.org";
 // const url = "http://localhost:8047";
 
+const courseNames = {
+  bandon: "Bandon",
+  pacific: "Pacific",
+  trails: "Trails",
+  oldmac: "Old Macdonald",
+  sheep: "Sheep Ranch",
+};
+
 function $(selector) {
   return document.getElementById(selector);
 }
@@ -104,22 +112,22 @@ function findMeasure(position, watchId) {
       if (!data.on_site) {
         // console.log(data);
         navigator.geolocation.clearWatch(watchId);
-        alert("navigator is off!");
+        // alert("navigator is off!");
       }
       assignData(data);
       let holes = $("holes");
       holes.value = data.hole;
       const course = $(data.course);
       stageImage(course);
-      courseMenuToggle();
     })
     .catch((error) => console.log(error));
 }
 
 function courseMenuToggle() {
   let menu = $("course-container");
-  let v = menu.style.visibility;
-  menu.style.visibility = v == "visible" ? "hidden" : "visible";
+  let v = menu.style.display;
+  // menu.style.visibility = v == "visible" ? "hidden" : "visible";
+  menu.style.display = v == "none" ? "flex" : "none";
 }
 
 function stageImage(el) {
@@ -141,12 +149,8 @@ $("holes").addEventListener("click", () => {
 async function getFromMenu() {
   const position = await getPosition();
   const track = localStorage.getItem("course") ?? "bandon";
-  // the 2 lines below is for when they start clicking on holes before selecting a course
-  localStorage.getItem("course") ?? stageImage($("bandon"));
-  localStorage.getItem("course") ?? courseMenuToggle();
   const green = $("holes");
-  console.log(position.coords.latitude, position.coords.longitude);
-  console.log(green.value, track);
+  console.log("from getFromMenu()", green.value, track);
   clickedMeasure(position, track, green.value);
 }
 
