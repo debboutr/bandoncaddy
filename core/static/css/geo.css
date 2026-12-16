@@ -44,7 +44,8 @@ section {
   margin: 0;
   font-size: 2rem;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
   padding-right: 2rem;
   font-weight: bold;
@@ -96,9 +97,11 @@ option {
 .course-img {
   height: 4rem;
   width: 4rem;
-  border: 2px solid grey;
+  border: 4px solid #191750;
+  border-style: dashed;
   border-radius: 50%;
   margin: 1rem 0px;
+  background-color: white;
 }
 
 .btn {
@@ -168,4 +171,14 @@ option {
     transform: translateY(0);
     opacity: 1;
   }
+}
+
+.yards {
+  font-weight: normal;
+  font-size: 1rem;
+  padding-left: 0.5rem;
+}
+
+.front-middle-back {
+  padding-left: 2rem;
 }

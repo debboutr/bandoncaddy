@@ -30,16 +30,16 @@ window.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", () => {
   const on_site = JSON.parse(localStorage.getItem("on_site"));
   const course = localStorage.getItem("course");
-  if (on_site) {
-    generateToast({
-      message: `Welcome to ${course}! Play well!`,
-    });
-  } else {
-    generateToast({
-      message: `Poke the Bear below v and find out how far you are from any hole @ the resort!`,
-      length: "5000ms",
-    });
-  }
+  // if (on_site) {
+  //   generateToast({
+  //     message: `Welcome to ${course}! Play well!`,
+  //   });
+  // } else {
+  //   generateToast({
+  //     message: `Poke the Bear below v and find out how far you are from any hole @ the resort!`,
+  //     length: "5000ms",
+  //   });
+  // }
   const s = $("holes");
   for (let i = 1; i < 19; i++) {
     let o = document.createElement("option");
