@@ -2,9 +2,9 @@ const url = "https://rest.bandoncaddy.org";
 // const url = "http://localhost:8047";
 
 const courseNames = {
-  bandon: "Bandon",
-  pacific: "Pacific",
-  trails: "Trails",
+  bandon: "Bandon Dunes",
+  pacific: "Pacific Dunes",
+  trails: "Bandon Trails",
   oldmac: "Old Macdonald",
   sheep: "Sheep Ranch",
 };
@@ -92,10 +92,14 @@ function clickedMeasure(position, track, green) {
 }
 
 function assignData(d) {
-  const stats = ["par", "sq_ft", "front", "center", "back"];
+  const stats = ["course", "yards", "par", "sq_ft", "front", "center", "back"];
   for (const stat of stats) {
     let e = $(stat);
-    e.textContent = d[stat].toLocaleString("en-US"); // add commas 16,666
+    if (stat == "course") {
+      e.textContent = courseNames[d[stat]];
+    } else {
+      e.textContent = d[stat].toLocaleString("en-US"); // add commas 16,666
+    }
   }
 }
 

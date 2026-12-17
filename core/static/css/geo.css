@@ -95,13 +95,12 @@ option {
 }
 
 .course-img {
-  height: 4rem;
-  width: 4rem;
-  border: 4px solid #191750;
-  border-style: dashed;
-  border-radius: 50%;
+  height: 3rem;
+  width: 3rem;
+  padding: 0.5rem;
   margin: 1rem 0px;
-  background-color: white;
+  border: 4px dashed darkolivegreen;
+  border-radius: 50%;
 }
 
 .btn {
