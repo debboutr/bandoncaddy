@@ -1,6 +1,7 @@
 const url = "https://rest.bandoncaddy.org";
 // const url = "http://localhost:8047";
 
+localStorage.clear();
 const courseNames = {
   bandon: "Bandon Dunes",
   pacific: "Pacific Dunes",
@@ -130,19 +131,18 @@ function findMeasure(position, watchId) {
 function courseMenuToggle() {
   let menu = $("course-container");
   let v = menu.style.display;
-  // menu.style.visibility = v == "visible" ? "hidden" : "visible";
   menu.style.display = v == "none" ? "flex" : "none";
 }
 
 function stageImage(el) {
   let btnImg = $("shorty");
   btnImg.src = el.children[0].src;
-  courseMenuToggle();
 }
 
 function clickNav(el) {
   localStorage.setItem("course", el.dataset.course);
   stageImage(el);
+  courseMenuToggle();
   getFromMenu();
 }
 
