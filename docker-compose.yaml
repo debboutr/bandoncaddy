@@ -5,6 +5,8 @@ services:
       image: bandoncaddy:latest
       container_name: caddy
       environment:
+        - SECRET_KEY=bibbitybobbityboo
+        - ALLOWED_HOSTS=localhost
         - PYTHONUNBUFFERED=1
       restart: unless-stopped
       command: python3 manage.py runserver 0.0.0.0:8000

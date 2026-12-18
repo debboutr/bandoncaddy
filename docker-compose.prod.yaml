@@ -10,7 +10,11 @@ services:
       - bandoncaddy-static:/vol/static
       - bandoncaddy-media:/vol/media
     environment:
-      DJANGO_CSRF_TRUSTED_ORIGINS: 'http://localhost:5000'
+      - SECRET_KEY=${SECRET_KEY}
+      - ALLOWED_HOSTS=bandoncaddy.org,www.bandoncaddy.org
+      # DJANGO_CSRF_TRUSTED_ORIGINS: 'http://localhost:5000'
+    env_file:
+      - ./.env
     networks:
       - caddy_network
 
