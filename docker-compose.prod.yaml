@@ -11,6 +11,7 @@ services:
       - bandoncaddy-media:/vol/media
     environment:
       - DEBUG=False
+      - SESSION_COOKIE_SECURE=True
       - SECRET_KEY=${SECRET_KEY}
       - ALLOWED_HOSTS=bandoncaddy.org,www.bandoncaddy.org
     env_file:
