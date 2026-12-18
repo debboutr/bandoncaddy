@@ -19,6 +19,11 @@ ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 
 SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE", "False") == "True"
 
+SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "False") == "True"
+
+CSRF_COOKIE_SECURE = os.environ.get("CSRF_COOKIE_SECURE", "False") == "True"
+CSRF_TRUSTED_ORIGINS = ["https://bandoncaddy.org", "https://www.bandoncaddy.org"]
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -116,8 +121,6 @@ STATICFILES_DIRS = [CORE_DIR / "static"]
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = "/vol/media/"
-
-CSRF_TRUSTED_ORIGINS = ["https://bandoncaddy.org", "https://www.bandoncaddy.org"]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
